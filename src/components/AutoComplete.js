@@ -39,16 +39,27 @@ export default function AutoComplete() {
     // console.log(filterData);
   }
 
+  function handleFilterInput(item) {
+    setInput(item.title); // ✅ fills input with selected title
+    setFilterData([]); // ✅ hides suggestions after selection
+    setNoMatch(false);
+  }
+
   return (
     <div className="justify-center flex gap-4 items-center flex-col mt-20">
       <p>AutoComplete</p>
       <input
         type="text"
+        value={input}
         className="border border-black"
         onChange={handleInput}
       />
       {filterData && filterData.length > 0 ? (
-        filterData.map((item, index) => <div key={index}>{item.title}</div>)
+        filterData.map((item, index) => (
+          <div key={index} onClick={() => handleFilterInput(item)}>
+            {item.title}
+          </div>
+        ))
       ) : (
         <div>{noMatch}</div>
       )}
